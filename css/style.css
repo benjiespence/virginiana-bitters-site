@@ -190,3 +190,13 @@ em, strong, b { font-family: var(--serif); }
 .pair-card dd { margin: 0; }
 .pair-note { color: var(--muted); }
 .see-more { margin-top: 1.4rem; }
+
+/* In the wild */
+.wild-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 2rem; }
+.wild-grid:empty { display: none; }
+.wild-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.wild-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.wild-body { padding: 1.1rem 1.3rem 1.3rem; }
+.wild-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.6rem; }
+.wild-body details { margin-top: 0.8rem; }
+.wild-body summary { cursor: pointer; color: var(--accent); font-family: var(--serif); }
