@@ -172,3 +172,21 @@ em, strong, b { font-family: var(--serif); }
 .hero.hero-sub { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); align-items: stretch; padding: 2.5rem 0 1.5rem; }
 .hero.hero-sub h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin-top: auto; padding-top: 0.6rem; }
 .hero-sub + main .page-head { padding-top: 0.5rem; }
+
+/* Pairings page */
+.narrow-text p { max-width: 720px; }
+.pair-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.5rem 0 2rem; }
+.pair-filter span { color: var(--muted); margin-right: 0.3rem; }
+.pair-filter button { font: inherit; font-size: 0.92rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.95rem; cursor: pointer; }
+.pair-filter button:hover { border-color: var(--accent); }
+.pair-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pair-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 2.5rem; }
+.pair-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+.pair-card[hidden] { display: none; }
+.pair-card h3 { margin-bottom: 0.4rem; }
+.pair-card .profile { color: var(--muted); margin: 0 0 0.9rem; }
+.pair-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; font-size: 0.93rem; }
+.pair-card dt { font-family: var(--serif); font-size: 0.85rem; color: var(--accent); padding-top: 0.1rem; }
+.pair-card dd { margin: 0; }
+.pair-note { color: var(--muted); }
+.see-more { margin-top: 1.4rem; }
