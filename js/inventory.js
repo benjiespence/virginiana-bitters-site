@@ -3,7 +3,9 @@
  *
  * Reads the "Inventory" tab of the Inventory Google Sheet. The sheet must be
  * shared as "Anyone with the link: Viewer". Expected columns (by header name):
- * Product, Type, 2 oz. in stock, 4 oz. in stock, Total in stock.
+ * Product, Type, 2 oz. in stock, 4 oz. in stock, Total in stock, and optionally
+ * Availability ("early January": when the next batch is ready) and Made to order
+ * ("Yes": I can make more bottles from a concentrate whenever needed).
  *
  * CORE EXTRACTS: always listed on the site, even when sold out.
  * Any other extract is listed only while the sheet shows it in stock.
@@ -52,7 +54,8 @@ window.VB = (function () {
       return i === -1 ? fallback : i;
     }
     var iName = col('product', 0), iType = col('type', 1),
-        i2 = col('2 oz. in stock', 2), i4 = col('4 oz. in stock', 3), iTot = col('total in stock', 4);
+        i2 = col('2 oz. in stock', 2), i4 = col('4 oz. in stock', 3), iTot = col('total in stock', 4),
+        iAvail = col('availability', -1), iMade = col('made to order', -1);
 
     return json.table.rows.map(function (r) {
       var c = r.c || [];
@@ -64,7 +67,9 @@ window.VB = (function () {
       return {
         name: displayName(name),
         type: val(iType) && String(val(iType)).trim().toLowerCase().indexOf('bitter') === 0 ? 'bitters' : 'extract',
-        oz2: oz2, oz4: oz4, total: total
+        oz2: oz2, oz4: oz4, total: total,
+        availability: iAvail === -1 || !val(iAvail) ? '' : String(val(iAvail)).trim().replace(/^\w/, function (ch) { return ch.toLowerCase(); }),
+        madeToOrder: iMade !== -1 && /^(y|yes|true|x)\b/i.test(String(val(iMade) || '').trim())
       };
     }).filter(function (p) { return p.name; });
   }
@@ -73,7 +78,7 @@ window.VB = (function () {
   // A core extract missing from the sheet is shown as sold out.
   function visible(products) {
     var shown = products.filter(function (p) {
-      return p.type === 'bitters' || isCore(p.name) || p.total > 0;
+      return p.type === 'bitters' || isCore(p.name) || p.total > 0 || p.madeToOrder;
     });
     CORE_EXTRACTS.forEach(function (c) {
       var found = products.some(function (p) { return p.type === 'extract' && key(p.name).indexOf(key(c)) === 0; });
@@ -84,7 +89,7 @@ window.VB = (function () {
     });
     // Bespoke extracts I have made before but have none of right now, for the "other flavors" sentence.
     shown.pastExtracts = products.filter(function (p) {
-      return p.type === 'extract' && !isCore(p.name) && p.total <= 0;
+      return p.type === 'extract' && !isCore(p.name) && p.total <= 0 && !p.madeToOrder;
     }).map(function (p) { return p.name; })
       .sort(function (a, b) { return key(a).localeCompare(key(b)); });
     return shown;

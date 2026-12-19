@@ -21,7 +21,7 @@
   }
 
   function card(p) {
-    var c = el('div', 'stock-card' + (p.total === 0 ? ' is-out' : ''));
+    var c = el('div', 'stock-card' + (p.total === 0 && !p.madeToOrder ? ' is-out' : ''));
     c.appendChild(el('h3', null, p.name));
 
     var sizes = el('div', 'sizes');
@@ -33,11 +33,15 @@
     });
     c.appendChild(sizes);
 
-    var badge;
-    if (p.total === 0) badge = el('span', 'badge out', 'Sold out');
+    var badge, note = '';
+    if (p.madeToOrder) { badge = el('span', 'badge ok', 'Made to order'); note = 'I can make more bottles anytime.'; }
+    else if (p.total === 0 && p.availability) badge = el('span', 'badge low', 'Back in ' + p.availability);
+    else if (p.total === 0) badge = el('span', 'badge out', 'Sold out');
     else if (p.total <= LOW_STOCK) badge = el('span', 'badge low', 'Only ' + p.total + ' left');
     else badge = el('span', 'badge ok', 'In stock');
     c.appendChild(badge);
+    if (!note && p.availability && p.total > 0) note = 'More coming in ' + p.availability + '.';
+    if (note) c.appendChild(el('p', 'card-note', note));
     return c;
   }
 
