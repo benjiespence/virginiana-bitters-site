@@ -20,7 +20,7 @@ window.VB = (function () {
   ];
 
   // How a name should be shown on the site when the sheet spells it differently.
-  var DISPLAY_NAMES = { 'mala citrus': 'Málà Citrus' };
+  var DISPLAY_NAMES = { 'mala citrus': 'Málà Citrus', '#3 house': '#3 House Aromatic' };
 
   // Loaded as a <script> (JSONP), so it works on the live site and when a page is opened from a folder.
   var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
