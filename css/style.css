@@ -1,0 +1,174 @@
+/* virginiana Bitters — site styles */
+:root {
+  --ink: #1b1b1b;
+  --muted: #5d5a55;
+  --page: #f7f1e5;       /* warm off-white, like aged paper */
+  --paper: #fcf8f0;      /* cards and header: a shade lighter */
+  --wash: #efe6d4;
+  --line: #ddd1bb;
+  --accent: #3d5a40;      /* live-oak green */
+  --accent-dark: #2b412e;
+  --warn: #9a6a00;
+  --bad: #a23b2a;
+  --radius: 10px;
+  --serif: "Libre Baskerville", Baskerville, Georgia, serif;          /* titles and emphasis */
+  --sans: "Leelawadee UI Semilight", "Leelawadee UI", "Segoe UI", system-ui, sans-serif; /* everything else */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+/* Brand name: species-style "virginiana" */
+.brand-v { font-style: italic; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); }
+h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); }
+h3 { font-size: 1.2rem; }
+
+.wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+.site-header .wrap { display: flex; align-items: center; justify-content: flex-start; gap: 1rem; padding: 0.6rem 0; flex-wrap: wrap; }
+.logo-link { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
+.logo-link img { width: 52px; }
+.logo-link span { font-family: var(--serif); font-size: 1.25rem; }
+.nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; letter-spacing: 0.02em; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); }
+
+/* Hero */
+.hero { text-align: center; padding: 3.5rem 0 3.5rem; min-height: calc(100vh - 40px); min-height: calc(100svh - 40px); display: flex; align-items: center; } /* hero fills the first screen */
+.hero .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.9rem; }
+.hero .wrap > * { margin: 0; }
+.hero .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.hero img.banner { width: min(820px, 96%); margin: 0 auto; aspect-ratio: 3600 / 1100; object-fit: cover; } /* trims the banner's empty top and bottom */
+.hero p.lede { font-family: var(--sans); font-size: 1.25rem; color: var(--muted); max-width: 640px; margin: 0.5rem auto 1.8rem; }
+.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; margin: 0.25rem; }
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.ghost:hover { background: var(--accent); color: #fff; }
+
+/* Sections */
+.section { padding: 3.5rem 0; }
+.section.wash { background: var(--wash); }
+.section-intro { color: var(--muted); max-width: 680px; margin-bottom: 2rem; }
+.page-head { padding: 2.5rem 0 1rem; }
+.page-head p { color: var(--muted); max-width: 680px; }
+
+/* Cards / grids */
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+.card h3 { margin-bottom: 0.3rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.num { font-family: var(--serif); color: var(--accent); font-size: 1.1rem; margin-right: 0.2rem; }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+.pill-list li { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.92rem; }
+
+.split { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: center; }
+
+/* Recipes */
+.toc { columns: 2 220px; column-gap: 2rem; padding-left: 1.1rem; margin: 0 0 1rem; }
+.toc li { margin-bottom: 0.25rem; break-inside: avoid; }
+.recipe { border-top: 1px solid var(--line); padding: 2.2rem 0; scroll-margin-top: 90px; }
+.recipe .intro { color: var(--muted); }
+.recipe-body { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 1rem; }
+.recipe h4 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+.recipe ul, .recipe ol { margin: 0; padding-left: 1.2rem; }
+.recipe li { margin-bottom: 0.3rem; }
+.recipe strong { color: var(--accent-dark); }
+.note { background: var(--wash); border-left: 3px solid var(--accent); padding: 0.9rem 1.1rem; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 1.2rem; font-size: 0.95rem; }
+.note p { margin: 0 0 0.6rem; }
+.note p:last-child { margin: 0; }
+.back-top { font-size: 0.85rem; display: inline-block; margin-top: 1rem; }
+
+/* Stock */
+.stock-status { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.stock-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-bottom: 2.5rem; }
+.stock-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; background: var(--paper); }
+.stock-card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.sizes { display: flex; gap: 1.2rem; font-size: 0.92rem; color: var(--muted); margin-bottom: 0.6rem; }
+.sizes b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.badge.ok { background: #e6efe6; color: var(--accent-dark); }
+.badge.low { background: #fbf0d9; color: var(--warn); }
+.badge.out { background: #f6e1dd; color: var(--bad); }
+.stock-card.is-out { opacity: 0.65; }
+.skeleton { height: 110px; border-radius: var(--radius); background: linear-gradient(90deg, var(--wash), var(--paper), var(--wash)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.error-box { border: 1px solid var(--line); background: var(--wash); border-radius: var(--radius); padding: 1.3rem; }
+
+/* Markets */
+.empty-state { text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 3rem 1.5rem; background: var(--wash); }
+.empty-state img { width: 140px; margin: 0 auto 1rem; mix-blend-mode: multiply; }
+.empty-state p { color: var(--muted); max-width: 520px; margin: 0.5rem auto 1.2rem; text-align: justify; hyphens: auto; }
+.market-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; margin-top: 2rem; color: var(--muted); font-size: 0.92rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
+.site-footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .logo-link img { width: 48px; }
+  .logo-link span { font-size: 1.25rem; }
+  .nav { gap: 1rem; }
+  .site-header { position: static; }
+}
+
+/* Let white logo backgrounds blend into the off-white page */
+.hero img, .logo-link img { mix-blend-mode: multiply; }
+
+/* Slogan with split-flap ("arrivals board") word */
+.slogan { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.2rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.45em; margin: 0.6rem 0 0.4rem; color: var(--ink); }
+.flap-board { display: inline-flex; gap: 3px; padding: 5px; background: #1e2620; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 6px rgba(40,30,10,0.18); }
+.flap { position: relative; width: 0.92em; height: 1.32em; background: #2c352e; color: #f3ead6; border-radius: 3px; font-family: var(--sans); font-weight: 400; font-size: 0.82em; line-height: 1.32em; text-align: center; text-transform: uppercase; overflow: hidden; perspective: 200px; }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
+.flap span { display: block; transform-origin: 50% 50%; }
+.flap.flip span { animation: flap-flip 70ms ease-in; }
+@keyframes flap-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(80deg); opacity: 0.6; } 100% { transform: rotateX(0); } }
+@media (prefers-reduced-motion: reduce) { .flap.flip span { animation: none; } }
+
+/* Emphasis uses the title font */
+em, strong, b { font-family: var(--serif); }
+.flap, .flap span { font-family: var(--sans); font-style: normal; }
+
+/* Hamburger menu (far left of the header) */
+.menu-wrap { position: relative; }
+.menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.menu-btn span { display: block; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+.menu-btn:hover, .menu-btn:focus-visible { border-color: var(--line); background: var(--wash); }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 210px; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(40,30,10,0.14); padding: 0.4rem; z-index: 20; }
+.menu[hidden] { display: none; }
+.menu a { color: var(--ink); text-decoration: none; padding: 0.55rem 0.8rem; border-radius: 6px; }
+.menu a:hover { background: var(--wash); }
+.menu a[aria-current="page"] { font-family: var(--serif); color: var(--accent); }
+
+/* FAQ */
+.faq h2 { margin-top: 2rem; font-size: 1.35rem; }
+.stock-footnote { font-size: 0.85rem; margin-top: 2.5rem; }
+
+/* Secondary pages: same logo, slogan, and tagline as Home, with the page title where Home has its buttons */
+/* The top block fills the first screen (minus the ~80px sticky header) and the secondary page header sits at its bottom,
+   so the intro text starts just below the fold when the page is scrolled to the top. */
+.hero.hero-sub { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); align-items: stretch; padding: 2.5rem 0 1.5rem; }
+.hero.hero-sub h1 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); margin-top: auto; padding-top: 0.6rem; }
+.hero-sub + main .page-head { padding-top: 0.5rem; }
