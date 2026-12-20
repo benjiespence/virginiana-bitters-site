@@ -4,12 +4,12 @@
  * Reads the "Inventory" tab of the Inventory Google Sheet. The sheet must be
  * shared as "Anyone with the link: Viewer". Expected columns (by header name):
  * Product, Type, 2 oz. in stock, 4 oz. in stock, Total in stock, and optionally
- * Availability ("early January": when the next batch is ready) and Made to order
- * ("Yes": I can make more bottles from a concentrate whenever needed).
+ * Availability ("early January": when the next batch is ready), Made to order
+ * ("Yes": I can make more bottles from a concentrate whenever needed), and
+ * Bespoke ("Yes": a one-off extract, listed only while it's in stock).
  *
- * CORE EXTRACTS: always listed on the site, even when sold out.
- * Any other extract is listed only while the sheet shows it in stock.
- * To add a core extract, add its name (as it starts in the sheet) to the list.
+ * Extracts with Bespoke = No are always listed, even when sold out.
+ * CORE_EXTRACTS below is only a backup, used if the sheet has no Bespoke column.
  */
 window.VB = (function () {
   var SHEET_ID = '1gwZtf2W5FsF-CHQZiF0qJPjppsDoci4cfTQnlKMUqgY';
@@ -55,11 +55,13 @@ window.VB = (function () {
     }
     var iName = col('product', 0), iType = col('type', 1),
         i2 = col('2 oz. in stock', 2), i4 = col('4 oz. in stock', 3), iTot = col('total in stock', 4),
-        iAvail = col('availability', -1), iMade = col('made to order', -1);
+        iAvail = col('availability', -1), iMade = col('made to order', -1),
+        iBesp = col('bespoke', -1);
 
-    return json.table.rows.map(function (r) {
+    var rows = json.table.rows.map(function (r) {
       var c = r.c || [];
       function val(i) { return c[i] ? c[i].v : null; }
+      function yes(i) { return i !== -1 && /^(y|yes|true|x)\b/i.test(String(val(i) || '').trim()); }
       var oz2 = num(val(i2)), oz4 = num(val(i4));
       var total = num(val(iTot));
       if (total === null) total = (oz2 || 0) + (oz4 || 0);
@@ -69,27 +71,30 @@ window.VB = (function () {
         type: val(iType) && String(val(iType)).trim().toLowerCase().indexOf('bitter') === 0 ? 'bitters' : 'extract',
         oz2: oz2, oz4: oz4, total: total,
         availability: iAvail === -1 || !val(iAvail) ? '' : String(val(iAvail)).trim().replace(/^\w/, function (ch) { return ch.toLowerCase(); }),
-        madeToOrder: iMade !== -1 && /^(y|yes|true|x)\b/i.test(String(val(iMade) || '').trim())
+        madeToOrder: yes(iMade),
+        bespoke: iBesp === -1 ? !isCore(name) : yes(iBesp)
       };
     }).filter(function (p) { return p.name; });
+    rows.hasBespoke = iBesp !== -1;
+    return rows;
   }
 
-  // Bitters always show. Extracts show if they're core or currently in stock.
-  // A core extract missing from the sheet is shown as sold out.
+  // Bitters and regular extracts always show. Bespoke extracts show only while in stock.
   function visible(products) {
     var shown = products.filter(function (p) {
-      return p.type === 'bitters' || isCore(p.name) || p.total > 0 || p.madeToOrder;
+      return p.type === 'bitters' || !p.bespoke || p.total > 0;
     });
-    CORE_EXTRACTS.forEach(function (c) {
+    // Backup only (no Bespoke column): a core extract missing from the sheet shows as sold out.
+    if (!products.hasBespoke) CORE_EXTRACTS.forEach(function (c) {
       var found = products.some(function (p) { return p.type === 'extract' && key(p.name).indexOf(key(c)) === 0; });
-      if (!found) shown.push({ name: c, type: 'extract', oz2: 0, oz4: null, total: 0 });
+      if (!found) shown.push({ name: c, type: 'extract', oz2: 0, oz4: null, total: 0, bespoke: false });
     });
     shown.sort(function (a, b) {
       return a.type === b.type ? key(a.name).localeCompare(key(b.name)) : (a.type === 'bitters' ? -1 : 1);
     });
     // Bespoke extracts I have made before but have none of right now, for the "other flavors" sentence.
     shown.pastExtracts = products.filter(function (p) {
-      return p.type === 'extract' && !isCore(p.name) && p.total <= 0 && !p.madeToOrder;
+      return p.type === 'extract' && p.bespoke && p.total <= 0;
     }).map(function (p) { return p.name; })
       .sort(function (a, b) { return key(a).localeCompare(key(b)); });
     return shown;

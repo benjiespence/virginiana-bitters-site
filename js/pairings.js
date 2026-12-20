@@ -1,8 +1,10 @@
 /*
  * Pairings page.
  * 1. Spirit filter: show only the cards that pair with the chosen spirit.
- * 2. Bespoke extract cards (class "bespoke") stay hidden unless the Inventory
- *    sheet shows them in stock or made to order (via js/inventory.js).
+ * 2. Extract cards follow the Inventory sheet (via js/inventory.js): an extract
+ *    marked Bespoke shows only while it's in stock, with a "Bespoke" tag.
+ *    If the sheet doesn't load, cards keep their defaults from the HTML
+ *    (cards with class "bespoke" stay hidden).
  */
 (function () {
   var buttons = document.querySelectorAll('.pair-filter button');
@@ -27,15 +29,33 @@
     });
   });
 
+  function setTag(card, on) {
+    var tag = card.querySelector('.bespoke-tag');
+    if (on && !tag) {
+      tag = document.createElement('p');
+      tag.className = 'bespoke-tag';
+      tag.textContent = 'Bespoke: available now';
+      card.querySelector('h3').insertAdjacentElement('afterend', tag);
+    } else if (!on && tag) {
+      tag.remove();
+    }
+  }
+
   if (window.VB) {
     VB.load().then(function (products) {
-      var shown = products.filter(function (p) { return p.type === 'extract'; }).map(function (p) { return key(p.name); });
-      document.querySelectorAll('.pair-card.bespoke').forEach(function (c) {
-        var k = key(c.getAttribute('data-product'));
-        var yes = shown.some(function (n) { return n.indexOf(k) === 0; });
-        c.setAttribute('data-available', yes ? 'yes' : 'no');
+      var extracts = products.filter(function (p) { return p.type === 'extract'; });
+      document.querySelectorAll('#h-pair-extracts ~ .pair-grid .pair-card').forEach(function (c) {
+        var k = key(c.getAttribute('data-product') || c.querySelector('h3').textContent);
+        var p = extracts.filter(function (x) {
+          var n = key(x.name);
+          return n.indexOf(k) === 0 || k.indexOf(n) === 0;
+        })[0];
+        var bespoke = p ? !!p.bespoke : c.classList.contains('bespoke');
+        c.classList.toggle('bespoke', bespoke);
+        c.setAttribute('data-available', p ? 'yes' : 'no');
+        setTag(c, bespoke && !!p);
       });
       apply();
-    }).catch(function () { /* stock didn't load: bespoke cards stay hidden */ });
+    }).catch(function () { /* stock didn't load: cards keep their HTML defaults */ });
   }
 })();
