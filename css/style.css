@@ -183,6 +183,7 @@ em, strong, b { font-family: var(--serif); }
 .pair-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 2.5rem; }
 .pair-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
 .pair-card[hidden] { display: none; }
+.pair-filter[hidden], .recipe[hidden], .toc li[hidden] { display: none; }
 .pair-card h3 { margin-bottom: 0.4rem; }
 .pair-card .profile { color: var(--muted); margin: 0 0 0.9rem; }
 .pair-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.9rem; font-size: 0.93rem; }
