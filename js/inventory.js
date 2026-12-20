@@ -6,7 +6,7 @@
  * Product, Type, 2 oz. in stock, 4 oz. in stock, Total in stock, and optionally
  * Availability ("early January": when the next batch is ready), Made to order
  * ("Yes": I can make more bottles from a concentrate whenever needed), and
- * Bespoke ("Yes": a one-off extract, listed only while it's in stock).
+ * Bespoke ("Yes": a one-off extract, listed only while in stock or made to order).
  *
  * Extracts with Bespoke = No are always listed, even when sold out.
  * CORE_EXTRACTS below is only a backup, used if the sheet has no Bespoke column.
@@ -79,10 +79,10 @@ window.VB = (function () {
     return rows;
   }
 
-  // Bitters and regular extracts always show. Bespoke extracts show only while in stock.
+  // Bitters and regular extracts always show. Bespoke extracts show only while in stock or made to order.
   function visible(products) {
     var shown = products.filter(function (p) {
-      return p.type === 'bitters' || !p.bespoke || p.total > 0;
+      return p.type === 'bitters' || !p.bespoke || p.total > 0 || p.madeToOrder;
     });
     // Backup only (no Bespoke column): a core extract missing from the sheet shows as sold out.
     if (!products.hasBespoke) CORE_EXTRACTS.forEach(function (c) {
@@ -94,9 +94,10 @@ window.VB = (function () {
     });
     // Bespoke extracts I have made before but have none of right now, for the "other flavors" sentence.
     shown.pastExtracts = products.filter(function (p) {
-      return p.type === 'extract' && p.bespoke && p.total <= 0;
+      return p.type === 'extract' && p.bespoke && p.total <= 0 && !p.madeToOrder;
     }).map(function (p) { return p.name; })
       .sort(function (a, b) { return key(a).localeCompare(key(b)); });
+    shown.all = products; // every row in the sheet, for the Pairings page
     return shown;
   }
 

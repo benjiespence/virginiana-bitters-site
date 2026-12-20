@@ -1,10 +1,10 @@
 /*
  * Pairings page.
  * 1. Spirit filter: show only the cards that pair with the chosen spirit.
- * 2. Extract cards follow the Inventory sheet (via js/inventory.js): an extract
- *    marked Bespoke shows only while it's in stock, with a "Bespoke" tag.
- *    If the sheet doesn't load, cards keep their defaults from the HTML
- *    (cards with class "bespoke" stay hidden).
+ * 2. Every card always shows, so anyone who bought a bottle can look it up.
+ *    Bespoke extracts (Bespoke = Yes in the Inventory sheet, via js/inventory.js)
+ *    get a tag saying whether they're available right now.
+ *    If the sheet doesn't load, the tags keep their HTML text ("Bespoke").
  */
 (function () {
   var buttons = document.querySelectorAll('.pair-filter button');
@@ -15,9 +15,7 @@
 
   function apply() {
     cards.forEach(function (c) {
-      var off = c.classList.contains('bespoke') && c.getAttribute('data-available') !== 'yes';
-      var miss = spirit !== 'all' && c.getAttribute('data-spirits').split(' ').indexOf(spirit) === -1;
-      c.hidden = off || miss;
+      c.hidden = spirit !== 'all' && c.getAttribute('data-spirits').split(' ').indexOf(spirit) === -1;
     });
   }
 
@@ -29,33 +27,31 @@
     });
   });
 
-  function setTag(card, on) {
+  function setTag(card, text) {
     var tag = card.querySelector('.bespoke-tag');
-    if (on && !tag) {
+    if (text && !tag) {
       tag = document.createElement('p');
       tag.className = 'bespoke-tag';
-      tag.textContent = 'Bespoke: available now';
       card.querySelector('h3').insertAdjacentElement('afterend', tag);
-    } else if (!on && tag) {
-      tag.remove();
     }
+    if (text) tag.textContent = text;
+    else if (tag) tag.remove();
   }
 
   if (window.VB) {
-    VB.load().then(function (products) {
-      var extracts = products.filter(function (p) { return p.type === 'extract'; });
+    VB.load().then(function (shown) {
+      var all = (shown.all || shown).filter(function (p) { return p.type === 'extract'; });
+      var listed = shown.filter(function (p) { return p.type === 'extract'; });
+      function find(list, k) {
+        return list.filter(function (x) { var n = key(x.name); return n.indexOf(k) === 0 || k.indexOf(n) === 0; })[0];
+      }
       document.querySelectorAll('#h-pair-extracts ~ .pair-grid .pair-card').forEach(function (c) {
         var k = key(c.getAttribute('data-product') || c.querySelector('h3').textContent);
-        var p = extracts.filter(function (x) {
-          var n = key(x.name);
-          return n.indexOf(k) === 0 || k.indexOf(n) === 0;
-        })[0];
-        var bespoke = p ? !!p.bespoke : c.classList.contains('bespoke');
-        c.classList.toggle('bespoke', bespoke);
-        c.setAttribute('data-available', p ? 'yes' : 'no');
-        setTag(c, bespoke && !!p);
+        var p = find(all, k);
+        if (!p) return; // not in the sheet: leave the card as written
+        c.classList.toggle('bespoke', !!p.bespoke);
+        setTag(c, p.bespoke ? (find(listed, k) ? 'Bespoke: available now' : 'Bespoke: sold out for now') : '');
       });
-      apply();
     }).catch(function () { /* stock didn't load: cards keep their HTML defaults */ });
   }
 })();
