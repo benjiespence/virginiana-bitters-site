@@ -215,4 +215,4 @@ em, strong, b { font-family: var(--serif); }
 .next-step { margin: 3rem auto 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: center; color: var(--muted); max-width: 640px; }
 .card-note { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
 .bespoke-tag { display: inline-block; font-size: 0.8rem; color: var(--accent-dark); background: var(--wash); border-radius: 999px; padding: 0.15rem 0.6rem; margin: -0.2rem 0 0.5rem; }
-.updated { font-size: 0.8rem; color: var(--muted); text-align: right; margin: 2rem 0 0; }
+.updated { font-size: calc(1em - 2pt); color: var(--muted); text-align: right; margin: 2rem 0 0; }
