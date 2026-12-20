@@ -34,7 +34,7 @@
     c.appendChild(sizes);
 
     var badge, note = '';
-    if (p.madeToOrder) { badge = el('span', 'badge ok', 'Made to order'); note = 'I can make more bottles anytime.'; }
+    if (p.madeToOrder) { badge = el('span', 'badge ok', 'More on hand'); note = 'I bottle it as needed, so just ask.'; }
     else if (p.total === 0 && p.availability) badge = el('span', 'badge low', 'Back in ' + p.availability);
     else if (p.total === 0) badge = el('span', 'badge out', 'Sold out');
     else if (p.total <= LOW_STOCK) badge = el('span', 'badge low', 'Only ' + p.total + ' left');
