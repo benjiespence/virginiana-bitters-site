@@ -224,23 +224,20 @@ em, strong, b { font-family: var(--serif); }
 
 /* Scroll cue at the bottom of the Home hero (a translucent bubble with a down arrow) */
 .hero { position: relative; }
-.scroll-cue { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.scroll-cue { position: fixed; z-index: 15; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-decoration: none; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .scroll-cue-bubble { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--accent-dark); background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(61, 90, 64, 0.25); box-shadow: 0 4px 14px rgba(40, 30, 10, 0.1); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: cue-bob 2.2s ease-in-out infinite; transition: background-color 0.2s, color 0.2s; }
 .scroll-cue:hover { color: var(--accent-dark); }
 .scroll-cue:hover .scroll-cue-bubble { background: var(--accent); color: #fff; }
 @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue-bubble { animation: none; } }
-@media (max-height: 620px) { .scroll-cue { display: none; } } /* short screens: no room under the buttons */
 /* Home hero spacing: tagline sits closer to the buttons, with room below the buttons for the scroll cue */
 .hero p.lede { margin-bottom: 0; }
-main > .hero { padding-bottom: 7rem; }
+main > .hero { padding-bottom: 6rem; }
 /* The same cue inside a section (between Bitters and Extracts) */
-.scroll-cue.inline { position: static; transform: none; width: max-content; margin: 2.2rem auto 0; }
 #extracts { scroll-margin-top: 0; }
 /* Keep the Bitters section within one laptop screen so its scroll cue isn't cut off */
 #bitters { padding: 2.75rem 0 1.5rem; }
 #bitters .section-intro { margin-bottom: 1.5rem; }
-.scroll-cue.inline { margin-top: 1.5rem; }
 /* Extracts fill a full screen on wide screens, so Find Me stays out of view until the arrow is clicked */
 @media (min-width: 900px) {
   #extracts { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 1.5rem; }
@@ -249,4 +246,7 @@ main > .hero { padding-bottom: 7rem; }
 /* Scroll arrows fade out once their section is in view (js/scroll-cues.js) */
 .scroll-cue { transition: opacity 0.35s ease, visibility 0.35s; }
 .scroll-cue.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+/* Pinned arrow: centered under the content column (right of the sidebar on wide screens); label gets a soft backing so it reads over text */
+.scroll-cue-text { background: rgba(247, 241, 229, 0.85); padding: 0.1rem 0.6rem; border-radius: 999px; }
+@media (min-width: 900px) { .scroll-cue { left: calc(236px + (100% - 236px) / 2); } }
 .used-in { font-size: 0.92rem; color: var(--muted); }
