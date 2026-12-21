@@ -32,7 +32,7 @@
       span.appendChild(el('b', null, String(s[1])));
       sizes.appendChild(span);
     });
-    c.appendChild(sizes);
+    if (!(p.madeToOrder && p.total === 0)) c.appendChild(sizes); // made to order with none bottled: skip the 0 counts
 
     var badge, note = '';
     if (p.madeToOrder) { badge = el('span', 'badge ok', 'More on hand'); }
@@ -56,7 +56,7 @@
     var span = document.getElementById('past-extracts');
     if (!span) return;
     span.hidden = !names || !names.length;
-    if (!span.hidden) span.textContent = ' Other flavors I\'ve made before include ' + listText(names) + '.';
+    if (!span.hidden) span.textContent = 'Other flavors I\'ve made before include ' + listText(names) + '.';
   }
 
   function render(products) {
