@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>In stock | virginiana Bitters</title>
+  <title>In Stock | virginiana Bitters</title>
   <meta name="description" content="Current stock of virginiana Bitters cocktail bitters and extracts.">
   <link rel="icon" href="images/tree.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,45 +13,32 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <div class="menu-wrap">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
-        <nav class="menu" id="site-menu" aria-label="Main" hidden>
-          <a href="index.html">Home</a>
-          <a href="how-to-use.html">How to Use</a>
-          <a href="pairings.html">Pairings</a>
-          <a href="recipes.html">Recipes</a>
-          <a href="stock.html" aria-current="page">In Stock</a>
-          <a href="markets.html">Markets</a>
-          <a href="faq.html">FAQ</a>
-        </nav>
-      </div>
-      <a class="logo-link" href="index.html"><img src="images/tree.jpg" alt=""><span><span class="brand-v">virginiana</span> Bitters</span></a>
-    </div>
+    <a class="logo-link" href="index.html"><img src="images/tree.jpg" alt=""><span><span class="brand-v">virginiana</span> Bitters</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-to-use.html">How to Use</a>
+      <a href="pairings.html">Pairings</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="stock.html" aria-current="page">In Stock</a>
+      <a href="markets.html">Markets</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
   </header>
-
-  <section class="hero hero-sub">
-    <div class="wrap">
-      <img class="banner" src="images/logo-banner.jpg" alt="virginiana Bitters logo: a spreading live oak tree" width="3600" height="1500">
-      <p class="slogan" aria-label="Explore a new world of flavor."><span class="flap-board" aria-hidden="true"></span><span aria-hidden="true">a new world of flavor.</span></p>
-      <p class="lede">Small-batch craft cocktail bitters and extracts made in Birmingham, AL</p>
-      <h1>What's in stock</h1>
-    </div>
-  </section>
 
   <main class="wrap">
     <div class="page-head">
+      <h1>What's in Stock</h1>
       <p>These are the bottles I have on hand right now. If there's an extract flavor you'd like that isn't listed, <a href="mailto:virginianabitters@gmail.com">email me</a> and I'll see what I can do.<span id="past-extracts" hidden></span> Want something that's sold out or running low? Let me know, and I'll tell you when it's back. Not sure what a flavor tastes like? See my <a href="pairings.html">Pairings</a> page.</p>
-      <p>Bottles marked <strong>More on hand</strong> are ones I have plenty of and bottle as needed, so just ask.</p>
+      <p>Bottles marked <strong>More on hand</strong> are ones I have plenty of and bottle as needed, so just ask. Extracts marked <strong>Bespoke</strong> are one-off batches outside my regular lineup, so they come and go.</p>
     </div>
     <p class="stock-status" id="stock-checked" aria-live="polite">Checking current stock…</p>
 
     <section class="prices" aria-labelledby="h-prices">
       <h2 id="h-prices">Prices</h2>
       <dl>
-        <div><dt>Bitters</dt><dd>$22 for 4 oz. &middot; $15 for 2 oz.</dd></div>
+        <div><dt>Bitters</dt><dd>$15 for 2 oz. &middot; $22 for 4 oz.</dd></div>
+        <div><dt>Extracts</dt><dd>$12 for 2 oz.</dd></div>
         <div><dt>Vanilla Extract</dt><dd>$25 for 2 oz.</dd></div>
-        <div><dt>All other extracts</dt><dd>$12 for 2 oz.</dd></div>
       </dl>
     </section>
 
@@ -77,7 +64,5 @@
 
   <script src="js/inventory.js"></script>
   <script src="js/stock.js"></script>
-  <script src="js/slogan.js"></script>
-  <script src="js/menu.js"></script>
 </body>
 </html>

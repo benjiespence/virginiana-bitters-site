@@ -23,6 +23,7 @@
   function card(p) {
     var c = el('div', 'stock-card' + (p.total === 0 && !p.madeToOrder ? ' is-out' : ''));
     c.appendChild(el('h3', null, p.name));
+    if (p.type === 'extract' && p.bespoke) c.appendChild(el('p', 'bespoke-tag', 'Bespoke'));
 
     var sizes = el('div', 'sizes');
     [['2 oz.', p.oz2], ['4 oz.', p.oz4]].forEach(function (s) {

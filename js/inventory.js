@@ -16,9 +16,8 @@ window.VB = (function () {
   var TAB = 'Inventory';
 
   var CORE_EXTRACTS = [
-    'Cassia Cinnamon', 'Cranberry', 'Gentian Root', 'Graham Cracker',
-    'Green Cardamom', 'Lavender', 'Lemon Verbena', 'Málà Citrus',
-    'Passion Fruit', 'Pink Peppercorn', 'Schizandra', 'Vanilla'
+    'Cassia Cinnamon', 'Graham Cracker', 'Green Cardamom', 'Lavender',
+    'Lemon Verbena', 'Málà Citrus', 'Passion Fruit', 'Vanilla'
   ];
 
   // How a name should be shown on the site when the sheet spells it differently.
