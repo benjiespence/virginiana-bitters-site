@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | virginiana Bitters</title>
+  <meta name="description" content="How to reach virginiana Bitters: email to order bottles for local pickup, or follow along on Instagram.">
+  <link rel="icon" href="images/tree.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261221f">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo-link" href="index.html"><img src="images/tree.jpg" alt=""><span><span class="brand-v">virginiana</span> Bitters</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="how-to-use.html">How to Use</a>
+      <a href="pairings.html">Pairings</a>
+      <a href="recipes.html">Recipes</a>
+      <a href="stock.html">In Stock</a>
+      <a href="markets.html">Markets</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main class="narrow">
+    <div class="page-head">
+      <h1>Get in Touch</h1>
+      <p>I'd love to hear from you. Send a message or an email with your questions, comments, or ideas, and follow me on Instagram to see what's new.</p>
+    </div>
+
+    <!-- Contact form: sent through Web3Forms (free), which emails each message to virginianabitters@gmail.com.
+         The access key below comes from the Web3Forms dashboard (form: virginiana Bitters website). -->
+    <form class="card contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-label="Send a message">
+      <input type="hidden" name="access_key" value="6f5ed31e-958d-4c6e-ad21-78f6b71c3f0c">
+      <input type="hidden" name="subject" value="New message from virginianabitters.com">
+      <input type="hidden" name="from_name" value="virginiana Bitters website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form-row">
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" rows="4" required></textarea>
+      <button class="btn" type="submit">Send</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 class="pill-head">Other Ways to Reach Me</h2>
+
+    <div class="grid contact-grid">
+      <div class="card">
+        <h2>Email</h2>
+        <p>Write me directly to order bottles for local pickup or ask about a bespoke extract. Made something with my bitters or extracts? Send me a photo. I'd love to see it.</p>
+        <a class="btn" href="mailto:virginianabitters@gmail.com">virginianabitters@gmail.com</a>
+      </div>
+      <div class="card">
+        <h2>Instagram</h2>
+        <p>Follow along for new flavors, market days, and cocktails. Posting a drink made with my bitters? Tag @virginianabitters so I can share it.</p>
+        <a class="btn ghost" href="https://www.instagram.com/virginianabitters/">Follow @virginianabitters</a>
+      </div>
+    </div>
+
+    <p class="next-step">Want to taste before you buy? Find me at a <a href="markets.html">market</a>, or see what's <a href="stock.html">in stock</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 <span class="brand-v">virginiana</span> Bitters</span>
+      <span><a href="mailto:virginianabitters@gmail.com">virginianabitters@gmail.com</a> &middot; <a href="https://www.instagram.com/virginianabitters/">Instagram @virginianabitters</a></span>
+    </div>
+  </footer>
+  <script src="js/contact-form.js?v=20261221f"></script>
+  <script src="js/nav.js?v=20261221f"></script>
+</body>
+</html>
