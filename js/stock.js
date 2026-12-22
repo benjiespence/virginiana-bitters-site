@@ -20,10 +20,10 @@
     return e;
   }
 
-  function card(p) {
+  function card(p, grouped) {
     var c = el('div', 'stock-card' + (p.total === 0 && !p.madeToOrder ? ' is-out' : ''));
-    c.appendChild(el('h3', null, p.name));
-    if (p.type === 'extract' && p.bespoke) c.appendChild(el('p', 'bespoke-tag', 'Bespoke'));
+    c.appendChild(el(grouped ? 'h4' : 'h3', null, p.name));
+    if (p.type === 'extract' && p.bespoke && !grouped) c.appendChild(el('p', 'bespoke-tag', 'Bespoke'));
 
     var sizes = el('div', 'sizes');
     [['2 oz.', p.oz2], ['4 oz.', p.oz4]].forEach(function (s) {
@@ -32,7 +32,8 @@
       span.appendChild(el('b', null, String(s[1])));
       sizes.appendChild(span);
     });
-    if (!(p.madeToOrder && p.total === 0)) c.appendChild(sizes); // made to order with none bottled: skip the 0 counts
+    if (p.madeToOrder && p.total === 0) c.appendChild(el('p', 'sizes', 'Bottled on request')); // none bottled yet: say so instead of showing 0s
+    else c.appendChild(sizes);
 
     var badge, note = '';
     if (p.madeToOrder) { badge = el('span', 'badge ok', 'More on hand'); }
@@ -67,6 +68,18 @@
       var g = grids[k];
       g.replaceChildren();
       if (!groups[k].length) { g.appendChild(el('p', null, 'Nothing listed right now.')); return; }
+      if (k === 'extract') {
+        // Extracts: regulars first, then bespoke, each under its own subheading (when both are present).
+        var reg = groups[k].filter(function (p) { return !p.bespoke; });
+        var bes = groups[k].filter(function (p) { return p.bespoke; });
+        if (reg.length && bes.length) {
+          g.appendChild(el('h3', 'stock-subhead', 'Regular Extracts'));
+          reg.forEach(function (p) { g.appendChild(card(p, true)); });
+          g.appendChild(el('h3', 'stock-subhead', 'Bespoke Extracts'));
+          bes.forEach(function (p) { g.appendChild(card(p, true)); });
+          return;
+        }
+      }
       groups[k].forEach(function (p) { g.appendChild(card(p)); });
     });
     var bottles = products.reduce(function (a, p) { return a + p.total; }, 0);
