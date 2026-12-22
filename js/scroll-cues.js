@@ -25,6 +25,25 @@
       label.textContent = next.text;
     }
   }
+  // "Where to find me": scroll to the very bottom so the footer shows too, unless that would push
+  // the top of Find Me off the screen. Phone toolbars can resize the screen mid-scroll, so check
+  // again once the scroll settles.
+  cue.addEventListener('click', function (e) {
+    if (cue.getAttribute('href') !== '#find-me') return;
+    var fm = document.getElementById('find-me');
+    if (!fm) return;
+    e.preventDefault();
+    function go() {
+      var top = fm.getBoundingClientRect().top + window.scrollY;
+      var bottom = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: Math.min(top, bottom), behavior: 'smooth' });
+    }
+    go();
+    var again = function () { window.removeEventListener('scrollend', again); go(); };
+    window.addEventListener('scrollend', again);
+    if (history.replaceState) history.replaceState(null, '', '#find-me');
+  });
+
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

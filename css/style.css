@@ -109,6 +109,8 @@ h3 { font-size: 1.2rem; }
 .toc li { margin-bottom: 0.25rem; break-inside: avoid; }
 .recipe { border-top: 1px solid var(--line); padding: 2.2rem 0; scroll-margin-top: 1rem; }
 .recipe .intro { color: var(--muted); }
+.recipe .ratio-note { font-style: italic; font-weight: 600; margin: 0.4rem 0 1.6rem; }
+#saline { scroll-margin-top: 1rem; }
 .recipe-body { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 1rem; }
 .recipe h4 { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
 .recipe ul, .recipe ol { margin: 0; padding-left: 1.2rem; }
@@ -148,6 +150,8 @@ h3 { font-size: 1.2rem; }
 .site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; margin-top: 2rem; color: var(--muted); font-size: 0.92rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; }
 .site-footer a { color: var(--muted); }
+/* Phones: extra room at the bottom so a browser toolbar can't cover the footer links. */
+@media (max-width: 899px) { .site-footer { padding-bottom: 6rem; } }
 
 
 /* Let white logo backgrounds blend into the off-white page */
@@ -158,7 +162,7 @@ h3 { font-size: 1.2rem; }
 .flap-board { display: inline-flex; gap: 3px; padding: 5px; background: #1e2620; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 6px rgba(40,30,10,0.18); }
 .flap { position: relative; width: 0.92em; height: 1.32em; background: #2c352e; color: #f3ead6; border-radius: 3px; font-family: var(--sans); font-weight: 400; font-size: 0.82em; line-height: 1.32em; text-align: center; text-transform: uppercase; overflow: hidden; perspective: 200px; }
 .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
-.flap span { display: block; transform-origin: 50% 50%; }
+.flap span { display: block; position: relative; z-index: 1; transform-origin: 50% 50%; }
 .flap.flip span { animation: flap-flip 70ms ease-in; }
 @keyframes flap-flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(80deg); opacity: 0.6; } 100% { transform: rotateX(0); } }
 @media (prefers-reduced-motion: reduce) { .flap.flip span { animation: none; } }
