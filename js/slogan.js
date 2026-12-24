@@ -71,14 +71,24 @@
   }
 
   var RESTART_MS = 30000; // rest on "Explore" is half of what a 30-second cycle would leave
+  var restTimer = null; // set only while resting on "Explore"
   function run() {
+    restTimer = null;
     var started = Date.now(), n = 0, WORDS = pickWords();
     (function next() {
       flipTo(WORDS[n], function () {
         if (++n < WORDS.length) setTimeout(next, HOLD_MS);
-        else setTimeout(run, Math.max(0, RESTART_MS - (Date.now() - started)) / 2); // rest on "Explore" half as long
+        else restTimer = setTimeout(run, Math.max(0, RESTART_MS - (Date.now() - started)) / 2); // rest on "Explore" half as long
       });
     })();
   }
   run();
+
+  // Clicking the board while it rests on "Explore" cuts the rest short and starts a new run.
+  board.style.cursor = "pointer";
+  board.addEventListener("click", function () {
+    if (!restTimer) return; // ignore clicks mid-run
+    clearTimeout(restTimer);
+    run();
+  });
 })();
